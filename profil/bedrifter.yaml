@@ -1,0 +1,74 @@
+# Bedrifter som lyses ut paa egen karriereside i stedet for NAV.
+#
+# "system" er hvilket rekrutteringsverktoy de bruker, og "slug" er navnet deres
+# i det systemet - den staar i URL-en til karrieresiden. Legg til en linje her,
+# saa foelges bedriften fra neste kjoring. Ingenting annet maa endres.
+#
+# Finn slug: gaa til karrieresiden deres og se etter
+#   <slug>.teamtailor.com          -> system: teamtailor
+#   jobs.ashbyhq.com/<slug>        -> system: ashby
+#   boards.greenhouse.io/<slug>    -> system: greenhouse
+#
+# Kjor "python -m jobsearch.sources.ats --test <system> <slug>" for aa sjekke
+# at en slug virker for du legger den inn.
+
+bedrifter:
+  - navn: SIX Robotics
+    system: teamtailor
+    slug: sixrobotics
+    notat: Oslo, forsvarsteknologi. Industrialiserer FFIs dronesverm-teknologi.
+
+  - navn: 1X Technologies
+    system: ashby
+    slug: 1x
+    notat: Humanoide roboter. Kontor i Moss, hovedvekt USA.
+
+  - navn: Cognite
+    system: greenhouse
+    slug: cognite
+    notat: Industriell data og AI, Oslo/Lysaker.
+
+  - navn: Schibsted
+    system: teamtailor
+    slug: schibsted
+    notat: Media og teknologi, Oslo. Mange data- og utviklerstillinger.
+
+  - navn: Ardoq
+    system: teamtailor
+    slug: ardoq
+    notat: SaaS for virksomhetsarkitektur, Oslo.
+
+  - navn: reMarkable
+    system: teamtailor
+    slug: remarkable
+    notat: Maskinvare og innebygde systemer, Oslo.
+
+  - navn: Tibber
+    system: teamtailor
+    slug: tibber
+    notat: Energiteknologi, Oslo.
+
+  - navn: Gelato
+    system: ashby
+    slug: gelato
+    notat: Global print-plattform med teknologimiljo i Oslo.
+
+  - navn: Kongsberg Digital
+    system: teamtailor
+    slug: kongsbergdigital
+    notat: Fornebu. Programvare og AI for maritim og energi.
+
+  - navn: Nordic Semiconductor
+    system: teamtailor
+    slug: nordicsemiconductor
+    notat: Oslo. Tradlose brikker og innebygde systemer.
+
+# Bare stillinger i Norge tas med. ATS-systemene brukes av selskaper over hele
+# verden, og de fleste utlysningene deres er irrelevante herfra.
+kun_norge: true
+
+# Steder som regnes som Norge naar systemet oppgir fritekst.
+norske_steder: [norway, norge, oslo, bergen, trondheim, stavanger, moss,
+                kjeller, lillestrøm, lillestrom, bærum, baerum, asker,
+                lysaker, fornebu, kongsberg, horten, drammen, sandvika,
+                tromsø, tromso, ålesund, alesund, remote - norway]

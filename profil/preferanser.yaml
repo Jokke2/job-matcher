@@ -1,0 +1,203 @@
+# Sokeprofil for Joakim Solberg
+# Dette er hovedfila du justerer. Alt her paavirker hvilke stillinger som
+# dukker opp i rapporten og hvordan de rangeres.
+
+sted:
+  # Annonser matcher hvis kommunen staar i lista, eller hvis stillingen er ekstern.
+  kommuner: [OSLO, BÆRUM, ASKER, LILLESTRØM, NORDRE FOLLO, LØRENSKOG, NESODDEN]
+  # Karrieresidene oppgir sted fritt. Steder i omraadet som ikke inneholder
+  # kommunenavnet maa staa her, ellers faller de ut (Fornebu og Lysaker er Baerum).
+  ekstra_steder: [FORNEBU, LYSAKER, SANDVIKA, KJELLER, "NORWAY (REMOTE)"]
+  fylker: [OSLO, AKERSHUS]
+  godta_hjemmekontor: true
+
+# Arbeidsgivere du vil se stillinger fra uansett hvor i landet de er.
+# Kongsbergs mest relevante robotikkstillinger ligger i Horten og Kongsberg og
+# ville ellers blitt filtrert bort av kommunelista over. Delstrengsok paa
+# arbeidsgivernavn, saa "Kongsberg" fanger alle selskapene i gruppen.
+viktige_arbeidsgivere:
+  - Kongsberg Gruppen
+  - Kongsberg Defence
+  - Kongsberg Maritime
+  - Kongsberg Digital
+  - Forsvarets forskningsinstitutt
+  - Nordic Semiconductor
+  - Statens graderte plattform
+  - SIX Robotics
+  - DNB
+  - Zivid
+  - AutoStore
+
+stillingstype:
+  # Prioritet 1: det du hovedsakelig er ute etter mens du studerer.
+  prioritert:
+    - sommerjobb
+    - internship
+    - praktikant
+    - sommerstudent
+    - studentstilling
+    - deltid
+    - deltidsstilling
+    - trainee
+    - graduate
+    - forskningsassistent
+    - vitenskapelig assistent
+    - gruppelærer
+    - læringsassistent
+    - studentassistent
+  # Prioritet 2: heltid tas med, men maa score hoyt faglig for aa vises.
+  godta_heltid: true
+  heltid_terskel: 64    # heltidsstillinger maa over denne scoren
+
+fagfelt:
+  # Vektene styrer hvor mye et treff i annonseteksten teller.
+  kjerne:           # det du helst vil ha - hoyest vekt
+    vekt: 3.0
+    ord: [robotikk, robot, kybernetikk, autonomi, autonome systemer, ROS,
+          reguleringsteknikk, baneplanlegging, mekatronikk, embedded,
+          innebygde systemer, sanntidssystemer, dronedrift, drone, UAV,
+          maskinsyn, datasyn, computer vision, SLAM, sensorfusjon]
+  ml:
+    vekt: 2.5
+    ord: [maskinlæring, machine learning, kunstig intelligens, "AI", "ML",
+          dyp læring, deep learning, forsterkende læring, reinforcement learning,
+          nevrale nett, TensorFlow, PyTorch, MLOps, datascientist, data scientist,
+          "LLM", språkmodell, generativ]
+  data:            # dataanalyse, data engineering og data science
+    vekt: 2.5
+    ord: [dataingeniør, data engineer, dataanalytiker, data analyst, analytiker,
+          analytics, analytics engineer, "BI", business intelligence, datavarehus,
+          data warehouse, "ETL", "ELT", pipeline, dataplattform, data platform,
+          # Ikke "statistikk"/"statistics": de staar i studiekonsulent- og
+          # lonnsannonser og slapp inn stoy uten aa gi noen ekte datatreff.
+          dataanalyse, data analysis, "data science", datavitenskap,
+          dashboard, dashboards, Power BI, Tableau, Looker, Qlik,
+          "SQL", Redshift, Snowflake, BigQuery, databricks, dbt, Spark, pandas,
+          Kafka, Airflow]
+  software:
+    vekt: 1.5
+    ord: [utvikler, developer, systemutvikler, programvareutvikler, software engineer,
+          backend, fullstack, "API", Python, Java, Kotlin, "C++", Linux, Git,
+          skyplattform, "AWS", Azure, Docker, Kubernetes, mikrotjenester]
+
+# Ord som trekker ned eller ekskluderer helt.
+negativt:
+  ekskluder:        # annonsen forkastes uansett score
+    - sykepleier
+    - renhold
+    - butikkmedarbeider
+    - selger
+    - kundeservice
+    - lærervikar
+    - barnehage
+    - helsefagarbeider
+    - vekter
+    - sjåfør
+    - kokk
+    - servitør
+    # Krever fullfort mastergrad eller doktorgrad - ikke aktuelt enda
+    - stipendiat
+    - postdoktor
+    - postdoctoral
+    - phd research fellow
+    - phd fellowship
+    - doctoral research fellow
+    - professor
+    - førsteamanuensis
+    - associate professor
+  straff:           # trekker fra score, men forkaster ikke
+    vekt: -2.0
+    ord: [salg, rekruttering, bemanning, forsikring, eiendomsmegler,
+          regnskap, revisjon, telefonsalg]
+
+  # Senioritet sjekkes bare mot tittelen, ikke annonseteksten - nesten alle
+  # annonser nevner "senior" et sted. Disse forkastes ikke, men skal ikke
+  # utkonkurrere stillinger du faktisk er kvalifisert til som student.
+  senioritet:
+    vekt: -12.0
+    ord: [senior, principal, lead, "head of", director, sjef, leder,
+          manager, arkitekt, architect, erfaren, "tech lead", teamleder,
+          fagansvarlig, avdelingsleder]
+
+# Motvekt til fagaksen. En annonse som eksplisitt inviterer studenter er kort og
+# generisk og faar derfor lav fagscore, mens seniorannonser ramser opp mange
+# teknologier og scorer hoyt. Uten denne bonusen rangeres systematisk de
+# stillingene du IKKE er kvalifisert til over dem du er kvalifisert til.
+juniorbonus:
+  vekt: 10.0
+  ord: [junior, student, studenter, nyutdannet, "entry level", "entry-level",
+        trainee, praktikant, graduate, "nylig uteksaminert", "under utdanning",
+        "recent graduate", "students"]
+
+krav:
+  # Annonser som krever noe du ikke har enda, markeres men forkastes ikke.
+  merk_som_mangel: [sikkerhetsklarering, sikkerhetsklarert, "security clearance",
+                    "5 års erfaring", "7 års erfaring", "10 års erfaring",
+                    "5 years of experience", "5+ years", "7+ years", "10+ years",
+                    "years of experience", doktorgrad, "PhD", "ph.d",
+                    førerkort, "driver's license", "driving licence",
+                    autorisasjon, mastergrad fullført, "fullført mastergrad"]
+  fullfort_grad: bachelor      # bachelor tatt juni 2026, master ventet juni 2028
+  tilgjengelig_fra: "2027-06-01"   # naar du kan begynne i sommerjobb
+
+visning:
+  maks_treff_i_rapport: 40
+  # Stillinger med kort frist loftes opp i rapporten.
+  hastefrist_dager: 10
+
+  # To sett terskler, fordi de to gruppene ser helt ulike ut i teksten.
+  # Sommerjobb- og internshipannonser er korte og generiske ("for IT-studenter"),
+  # saa de faar sjelden hoy fagscore. Heltidsannonser er tettpakket med fagord.
+  # Med felles terskel utkonkurrerer heltid systematisk det du faktisk vil ha.
+  prioritert:
+    minimum_score: 45
+    minimum_fagscore: 0.05
+  heltid:
+    minimum_score: 64
+    minimum_fagscore: 0.15
+  # Arbeidsgivere fra viktige_arbeidsgivere-lista slipper til paa lavere score.
+  # Store norske selskaper skriver markedsforingsspraak ("verdens mest avanserte
+  # teknologier") i stedet for aa liste teknologier, saa de faar systematisk lav
+  # fagscore selv naar stillingen er relevant. Fagulvet staar likevel, saa du
+  # slipper mekaniske og merkantile stillinger derfra.
+  viktig:
+    minimum_score: 45
+    minimum_fagscore: 0.18
+
+# Losere terskler for "Utforsk"-visningen i appen. Alt scores likevel bare en
+# gang - stillinger mellom disse og tersklene over merkes som utforsk og
+# skjules bak knappen, saa du kan bla selv naar du vil uten ny kjoring.
+# Markdownrapporten til Cowork inneholder kun de anbefalte.
+utforsk:
+  prioritert:
+    minimum_score: 28
+    # Uten dette gulvet fylles utforsk-visningen av snekkere, legevikarer og
+    # elevassistenter - alt som tilfeldigvis er deltid. 0.05 krever minst ett
+    # fagord fra lista over, som er nok til aa luke bort det som ikke er IT.
+    minimum_fagscore: 0.05
+  heltid:
+    minimum_score: 48
+    minimum_fagscore: 0.08
+  viktig:
+    minimum_score: 32
+    minimum_fagscore: 0.06
+
+embedding:
+  # Modell for semantisk likhet. Standard er rask og god nok til rangering.
+  # Bytt til intfloat/multilingual-e5-large for litt bedre kvalitet, men
+  # regn med ca. 3x lengre forstegangskjoring.
+  modell: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+  # Hovedprofilen (profiltekst i profil.json) handler mest om robotikk. Hver
+  # tekst her sammenlignes ogsaa med annonsene, og annonsen faar likheten til
+  # den profilen den ligner mest paa. Da konkurrerer en dataanalytiker-annonse
+  # mot en dataprofil i stedet for mot robotikkprofilen. Skriv bare det du
+  # faktisk har gjort.
+  fokusprofiler:
+    - >-
+      Student i informatikk ved Universitetet i Oslo som søker deltid, sommerjobb
+      eller internship som dataanalytiker, data engineer eller data scientist.
+      Henter og analyserer data fra Amazon Redshift med SQL i jobben med
+      geofencing for en mikromobilitetsflåte i 94 byer, og har automatisert
+      manuelle prosesser med Python. Bruker Python, SQL og maskinlæring med
+      TensorFlow, og har bygget backend med FastAPI og REST-API-er.

@@ -1,0 +1,19 @@
+# Personopplysninger og CV - skal aldri til et repo
+CVandResume/
+profil/profil.json
+soknader/
+
+# Data og generert innhold
+data/
+rapporter/
+.venv/
+__pycache__/
+*.pyc
+
+# Utkast til GitHub-profilen
+github-profil/
+
+# Lokale agent-filer
+CLAUDE.md
+.claude/
+*.egg-info/
